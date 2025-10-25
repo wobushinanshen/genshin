@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开始使用</title>
+    <style>
+      
+        body {
+            line-height: 1.6;
+            background-image: url("./图片/背景2空月之歌.jpg"); 
+            background-size: cover; 
+            background-attachment: fixed; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            
+        }
+        /* 五个专栏 */
+        #features {
+            padding: 80px 20px;
+            background-color: rgba(249, 250, 251, 0.7);
+            margin: 50px auto;
+            max-width: 1400px;
+            border-radius: 15px;
+        }
+        
+        
+        
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px black;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* before伪元素作用在卡片而非上面元素 */
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        
+        /* 伪元素背景加黑罩 */
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* 黑色半透明遮罩 */
+            border-radius: 10px;
+            z-index: -1; /* 遮罩在背景图上方、内容下方 */
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* 角色培养 */
+        .card-1 {
+            background-image: url("./图片/角色培养背景.jpg"); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+        /* 深渊剧院 */
+        .card-2 {
+            background-image: url("./图片/深渊专栏背景.jpg"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* 二创pv */
+        .card-3 {
+            background-image: url("./图片/原神3.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* 任务探索 */
+        .card-4 {
+            background-image: url("./图片/背景.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* 今日运势 */
+        .card-5 {
+            background-image: url("./图片/今日运势背景.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .card-link {
+            text-decoration: none; 
+            display: block; /* 块级元素，包裹整个卡片 */
+            border-radius: 10px;
+            overflow: hidden; /* 内容不超出圆角 */
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <section id="features">
+    <div class="features-grid">
+        <!-- 超链接跳转页面，target多开网页，class -->
+        <a href="./角色培养页面.html" class="card-link" target="_blank">
+        <div class="feature-card card-1">
+               <h1>角色培养</h1>
+               <br><br>
+            </div>
+        </a>
+        <a href="./深渊剧院页面.html" class="card-link" target="_blank">
+            <div class="feature-card card-2">
+                <h1>深渊剧院攻略</h1>
+                <br><br>
+            </div>
+            </a>
+         <a href="./二创pv页面.html" class="card-link" target="_blank">
+            <div class="feature-card card-3">
+                <h1>二创 pv</h1>
+                <br><br>
+            </div>
+            </a>
+        <a href="./任务攻略页面.html" class="card-link" target="_blank">
+            <div class="feature-card card-4">
+                <h1>任务攻略和探索度</h1>
+                <br><br>
+            </div>
+            </a>
+        <a href="./今日运势.html" class="card-link" target="_blank">
+            <div class="feature-card card-5">
+                <h1>今日运势</h1>
+                <br><br>
+            </div>
+            </a>
+    </div>
+    </section>
+</body>
+</html>

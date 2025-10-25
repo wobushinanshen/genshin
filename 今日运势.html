@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+         body {
+            line-height: 1.6;
+            /* 新增：页面背景图片设置 */
+            background-image: url("./图片/今日运势.jpg"); 
+            background-size: cover; 
+            background-attachment: fixed; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+        
+        /* 背景遮罩：点击后变暗居中 */
+        .bg-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        /* 竹签容器：适配自定义图片，添加指针样式提示可点击 */
+        .lottery-stick {
+            /* 20-30 */
+            width: 20px; 
+            height: auto; 
+            display: none;
+            transform: rotate(5deg);
+            cursor: pointer; 
+        }
+        .lottery-stick:hover{
+            transform:scale(1.1);
+
+        }
+        .lottery-stick img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+        }
+        /* 抽签筒 */
+        .lottery-drum {
+            width: 200px;
+            margin: 50px auto;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+        .lottery-drum img {
+            width: 100%;
+            height: auto;
+            transform-origin: center bottom;
+        }
+        /* 摇晃 */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        .shake-active {
+            animation: shake 0.5s ease-in-out;
+        }
+        .nav{
+            text-align: right;
+
+        }
+        .but{
+            
+            text-decoration: none;
+            background-color: #37b0df;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            text-align: right;
+            z-index: 9999;
+        }
+        .but:hover{
+            transform: scale(1.2);
+            transform: translateY(-5px);
+        }
+        
+    </style>
+</head>
+<body>
+    <header >
+        <div class="nav">
+            <a href="#" class="but ele">奖池</a>
+        </div>
+
+    </header>
+    <!-- 遮罩与竹签 -->
+    <div class="bg-mask" onclick="closeStick()">
+        <div class="lottery-stick" onclick="randomJump(event)">
+            <img src="./图片/竹签.jpg" alt="自定义竹签" >
+            <div style="color: rgb(224, 202, 76);">解签</div>
+        </div>
+    </div>
+
+    <!-- 抽签筒 -->
+    <div class="lottery-drum" onclick="startLottery()">
+        <img src="./图片/任务攻略背景/抽签筒.jpg" alt="抽签筒">
+        <div style="text-align: center; color: rgb(226, 219, 116);">点击抽签</div>
+    </div>
+
+    <script>
+        // 获取元素
+        const drumImg = document.querySelector('.lottery-drum img');
+        const bgMask = document.querySelector('.bg-mask');
+        const lotteryStick = document.querySelector('.lottery-stick');
+
+        
+        const targetPages = [
+            "解签1.html",   
+            "解签2.html",   
+            "解签3.html", 
+            "解签4.html",
+            "解签5.html",   
+            "解签6.html",
+            
+
+        ];
+
+        // 开始抽签：摇晃+显示竹签
+        function startLottery() {
+            // 摇晃动画
+            drumImg.classList.add('shake-active');
+            // 摇晃结束后显示遮罩和竹签
+            setTimeout(() => {
+                drumImg.classList.remove('shake-active');
+                bgMask.style.display = 'flex';
+                lotteryStick.style.display = 'block';
+            }, 500);
+        }
+
+        // 关闭竹签弹窗（点击遮罩时触发）
+        function closeStick() {
+            bgMask.style.display = 'none';
+            lotteryStick.style.display = 'none';
+        }
+
+        // 点击竹签：随机跳转到目标页面
+        function randomJump(event) {
+            event.stopPropagation();
+            const randomIndex = Math.floor(Math.random() * targetPages.length);
+            window.location.href = targetPages[randomIndex];
+        }
+    </script>
+</body>
+</html>

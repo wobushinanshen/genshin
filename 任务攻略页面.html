@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务攻略</title>
+    <style>
+       
+        body {
+            line-height: 1.6;
+            background-image: url("./图片/背景.jpg"); 
+            background-size: cover; 
+            background-attachment: fixed; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            
+        }
+        /* 四个专栏 */
+        #features {
+            padding: 80px 20px;
+            margin: 50px auto;
+            max-width: 1400px;
+            border-radius: 15px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            color: #1F2937;
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px black;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* 确保卡片内容在背景图上方 */
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        
+        /* 卡片背景图遮罩（增强文字可读性） */
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* 黑色半透明遮罩 */
+            border-radius: 10px;
+            z-index: -1; /* 遮罩在背景图上方、内容下方 */
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* 角色培养 */
+        .card-1 {
+            background-image: url("./图片/任务攻略背景/挪德卡莱.jpg"); 
+            background-size: cover; /* 图片铺满卡片 */
+            background-position: center; /* 图片居中 */
+            background-repeat: no-repeat; /* 不重复 */
+            
+        }
+        /* 深渊剧院 */
+        .card-2 {
+            background-image: url("./图片/任务攻略背景/纳塔.jpg"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* 二创pv */
+        .card-3 {
+            background-image: url("./图片/任务攻略背景/枫丹.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* 任务探索 */
+        .card-4 {
+            background-image: url("./图片/任务攻略背景/须弥.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* 今日运势 */
+        .card-5 {
+            background-image: url("./图片/任务攻略背景/稻妻.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .card-6 {
+            background-image: url("./图片/任务攻略背景/璃月.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .card-7 {
+            background-image: url("./图片/任务攻略背景/蒙德.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .card-link {
+            text-decoration: none; 
+            display: block; 
+            border-radius: 10px; 
+            overflow: hidden; 
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <section id="features">
+    <div class="features-grid">
+        <!-- 超链接跳转页面，target多开网页，class -->
+        <a href="./挪德卡莱.html" class="card-link" >
+        <div class="feature-card card-1">
+                <h1>挪德卡莱</h1>
+               <br><br>
+            </div>
+        </a>
+        <a href="./纳塔.html" class="card-link" >
+            <div class="feature-card card-2">
+                <h1>纳塔</h1>
+                <br><br>
+            </div>
+            </a>
+         <a href="./枫丹.html" class="card-link" >
+            <div class="feature-card card-3">
+                <h1>枫丹</h1>
+                <br><br>
+            </div>
+            </a>
+        <a href="./须弥.html" class="card-link" >
+            <div class="feature-card card-4">
+                <h1>须弥</h1>
+                <br><br>
+            </div>
+            </a>
+        <a href="./稻妻.html" class="card-link" >
+            <div class="feature-card card-5">
+                <h1>稻妻</h1>
+                <br><br>
+            </div>
+            </a>
+        <a href="./璃月.html" class="card-link" >
+            <div class="feature-card card-6">
+                <h1>璃月</h1>
+                <br><br>
+            </div>
+            </a>
+        <a href="./蒙德.html" class="card-link" >
+            <div class="feature-card card-7">
+                <h1>蒙德</h1>
+                <br><br>
+            </div>
+            </a>
+    </div>
+    </section>
+</body>
+</html>

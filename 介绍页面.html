@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能介绍</title>
+    
+    <style>
+        /* 通配选择器 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            padding-top: 70px; /* 为固定导航栏预留空间 */
+            line-height: 1.6;
+            /* 新增：页面背景图片设置 */
+            background-image: url("./图片/背景.jpg"); 
+            background-size: cover; 
+            background-attachment: fixed; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+        
+        /* 导航栏样式 */
+        #navbar {
+            position: fixed; /* 固定在顶部 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            z-index: 100;
+            transition: all 0.3s ease; /* 平滑过渡效果 */
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            text-decoration: none;
+        }
+        
+        .logo span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #172b47;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #1F2937;
+            font-weight: 500;
+            transition: color 0.3s ease; /* 颜色过渡效果 */
+        }
+        
+        .nav-link:hover {
+            color: #3B82F6; /* 鼠标悬停变蓝 */
+        }
+        /* 按钮 */
+        .btn-primary {
+            text-decoration: none;
+            background-color: #3B82F6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2563EB;
+        }
+        
+        /* 核心功能 */
+        #features {
+            padding: 80px 20px;
+            background-color: rgba(249, 250, 251, 0.5); /* 轻微透明，让背景图隐约可见 */
+            backdrop-filter: blur(5px); 
+            max-width: 1400px; /* 限制最大宽度 */
+            border-radius: 15px; /* 圆角效果 */
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            color: #1F2937;
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* 四个卡片分布 */
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.5); /* 卡片背景半透明 */
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            color: #1F2937;
+            margin-bottom: 15px;
+        }
+        /*  */
+        .feature-card p {
+            color: #6B7280;
+        }
+        .footer{
+            margin-top: 60px;
+            padding-top: 30px;
+            color: white;
+            font-size: 25px;
+            text-align: center;
+        }
+        /* 平滑导航至相应位置 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="./原神启动.html" class="logo">
+                <span>Genshin</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#features" class="nav-link">功能</a>
+                <a href="./开始使用网页.html" class="btn-primary" target="_blank" >开始使用</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 核心功能区域 -->
+    <section id="features">
+        <div class="section-title">
+            <h2>核心功能</h2>
+            <p>原神游戏相关的核心功能，帮助你更好地体验游戏</p>
+        </div>
+        
+        <div class="features-grid">
+            <!-- 功能卡片1 -->
+            <div class="feature-card">
+                <h3>角色培养</h3>
+                <p>详细的角色培养攻略，包括天赋升级、武器选择、圣遗物搭配等内容，帮助你打造强力队伍。</p>
+            </div>
+            
+            <!-- 功能卡片2 -->
+            <div class="feature-card">
+                <h3>深渊剧院攻略</h3>
+                <p>最新的深渊和剧院挑战攻略，包含队伍配置、打法技巧和时间轴，助你轻松满星通关。</p>
+            </div>
+            
+            <!-- 功能卡片3 -->
+            <div class="feature-card">
+                <h3>二创 pv</h3>
+                <p>精选的玩家二创作品和官方PV，包括动画、漫画、音乐等多种形式，感受原神的多元文化。</p>
+            </div>
+            <div class="feature-card">
+                <h3>任务攻略和探索度</h3>
+                <p>跑图攻略，宝箱神瞳轻松找；任务解密不用愁</p>
+            </div>
+            <div class="feature-card">
+                <h3>今日运势</h3>
+                <p>
+                    当群星掠过忍冬之树，在办公桌封印的龙脊雪山深处，自有庆云祥瑞为你加冕
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <strong>本站为《原神》玩家制作的网站，游戏资源版权归原版权所有方米哈游所有。</strong>
+
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解签</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        /* 全屏遮罩层 */
+        #mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black; /* 初始暗色 */
+            animation: maskFade 2s ease-in-out forwards;
+            z-index: 9999; /* 确保遮罩在最上层 */
+        }
+        @keyframes maskFade {
+            from {
+                opacity: 1; /* 完全不透明（暗） */
+            }
+            to {
+                opacity: 0; /* 完全透明（亮） */
+                pointer-events: none; /* 透明后不再阻挡点击 */
+            }
+        }
+        /* 页面内容 */
+        .content {
+            text-align: center;
+            padding-top: 50px;
+        }
+        .container {
+            display: flex;
+            width: 90%;
+            margin: 20px auto; 
+            gap: 30px;
+        }
+        .text-side {
+            flex: 1; 
+            padding: 30px;
+        }
+        .image-side {
+            flex: 1; 
+
+        }
+        .image-side img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px; 
+            max-height: 600px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div id="mask"></div>
+    <div class="container">
+        <div class="text-side">
+            <h2 style="color: gold;">「上上签·岩主赐福」</h2>
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;解曰：天动万象山海化形，荒芜深处玉璋为凭。此签应「契约」之恒常，恰似孤云阁磐石镇守千浪，若守本心不移，纵有迷障亦能廓清乾坤。<br>
+                &nbsp;&nbsp;&nbsp;「幸物」摩拉：怀揣三枚摩拉所不及之物，可化「尘世闲游」途中逆缘。<br>
+                &nbsp;&nbsp;&nbsp;「运势」•事业：如斫峰之刃破开层岩，往日阻滞将随岩脊崩裂，新契约为君洞开青云路。<br>
+                &nbsp;&nbsp;&nbsp;•情缘：琉璃百合逢甘霖初绽，旧盟新约皆得玉璧为证，宜守「千金散尽还复来」之豁达。<br>
+                &nbsp;&nbsp;&nbsp;•健康：璇玑屏护周身百窍，然需忌辰时凉露侵体，饮半盏霓裳花露可安神魄。<br>
+                &nbsp;&nbsp;&nbsp;「签外箴言」且记：人间得失不过金石相击之火，唯胸中圭璋不染尘，方见签文所喻<br>
+                &nbsp;&nbsp;&nbsp;今天适合：花钱
+            </p >
+        </div>
+        <div class="image-side">
+            <img src="./图片/解签/钟离.jpg">
+        </div>
+    </div>
+</body>
+</html>
