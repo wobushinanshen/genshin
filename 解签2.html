@@ -5,6 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>解签</title>
     <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        /* 全屏遮罩层 */
+        #mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black; /* 初始暗色 */
+            animation: maskFade 2s ease-in-out forwards;
+            z-index: 9999; /* 确保遮罩在最上层 */
+        }
+        @keyframes maskFade {
+            from {
+                opacity: 1; /* 完全不透明（暗） */
+            }
+            to {
+                opacity: 0; /* 完全透明（亮） */
+                pointer-events: none; /* 透明后不再阻挡点击 */
+            }
+        }
+        /* 页面内容 */
+        .content {
+            text-align: center;
+            padding-top: 50px;
+        }
         .container {
             display: flex;
             width: 90%;
@@ -29,6 +58,7 @@
     </style>
 </head>
 <body>
+    <div id="mask"></div>
     <div class="container">
         <div class="text-side">
             <h2 style="color: rgb(27, 183, 131);">「上签·靖妖敕命」</h2>

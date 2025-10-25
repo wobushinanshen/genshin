@@ -5,6 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>解签</title>
     <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        /* 全屏遮罩层 */
+        #mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black; /* 初始暗色 */
+            animation: maskFade 2s ease-in-out forwards;
+            z-index: 9999; /* 确保遮罩在最上层 */
+        }
+        @keyframes maskFade {
+            from {
+                opacity: 1; /* 完全不透明（暗） */
+            }
+            to {
+                opacity: 0; /* 完全透明（亮） */
+                pointer-events: none; /* 透明后不再阻挡点击 */
+            }
+        }
+        /* 页面内容 */
+        .content {
+            text-align: center;
+            padding-top: 50px;
+        }
         .container {
             display: flex;
             width: 90%;
@@ -29,6 +58,7 @@
     </style>
 </head>
 <body>
+    <div id="mask"></div>
     <div class="container">
         <div class="text-side">
             <h2 style="color: rgb(84, 9, 154);">「雷光签·霹雳真瞳」</h2>
@@ -37,9 +67,9 @@
                     此签应「寂灭」之真理，恰如无想刃峡间亘古残响，当执薙刀斩断妄念，方见雷光深处不朽净土。
                         <br>
                 &nbsp;&nbsp;&nbsp;「运势」
-                        •业途：惊雷塔上决浮云，旧契新盟皆作「千手百眼」祭品<br>
-                &nbsp;&nbsp;&nbsp;•心缘：神樱绀叶承霹雳，须臾温存亦足抵「永恒」劫火<br>
-                &nbsp;&nbsp;&nbsp;•身魄：雷纹铭骨净尘浊，慎防「梦想真说」消磨神魂<br>
+                        •业途：惊雷塔上决浮云，旧契新盟皆作「千手百眼」祭品<br><br>
+                &nbsp;&nbsp;&nbsp;•心缘：神樱绀叶承霹雳，须臾温存亦足抵「永恒」劫火<br><br>
+                &nbsp;&nbsp;&nbsp;•身魄：雷纹铭骨净尘浊，慎防「梦想真说」消磨神魂<br><br>
 
                 &nbsp;&nbsp;&nbsp;「幸物」: <a href="https://www.luogu.com.cn/" style="text-decoration: none;color:rgb(104, 7, 168)">洛谷</a>
                     （薙刀震响唤来天地俱寂）<br>
